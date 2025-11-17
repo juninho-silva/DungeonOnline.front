@@ -1,0 +1,28 @@
+<div class="w-80 bg-gray-800 p-4 flex flex-col">
+  <h2 class="text-lg font-semibold mb-2">Chat</h2>
+  <div
+    id="chatMessages"
+    class="flex-1 bg-gray-700 p-2 rounded overflow-y-auto mb-2"
+  >
+    <div class="text-sm text-gray-300">
+      [Narrador]: O dragão acorda com um rugido ensurdecedor!
+    </div>
+
+    <div class="text-sm text-gray-300" *ngFor="let msg of messages">{{ msg }}</div>
+  <form id="chatForm" class="flex">
+    <input
+      type="text"
+      id="chatInput"
+      [(ngModel)]="message"
+      placeholder="Digite sua mensagem..."
+      class="flex-1 px-2 py-1 rounded-l bg-gray-600 text-white focus:outline-none"
+    />
+    <button
+      type="submit"
+      (click)="send()"
+      class="bg-blue-600 px-4 py-1 rounded-r hover:bg-blue-700"
+    >
+      Enviar
+    </button>
+  </form>
+</div>
